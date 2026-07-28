@@ -3,6 +3,7 @@ import { AppRoutes } from "./router";
 import { I18nextProvider } from "react-i18next";
 import i18n from "./i18n";
 import { useEffect, type ReactNode } from "react";
+import { LanguageProvider } from "@/hooks/useLanguage";
 
 function ScrollToTop({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -17,11 +18,13 @@ function ScrollToTop({ children }: { children: ReactNode }) {
 function App() {
   return (
     <I18nextProvider i18n={i18n}>
-      <BrowserRouter basename={__BASE_PATH__}>
-        <ScrollToTop>
-          <AppRoutes />
-        </ScrollToTop>
-      </BrowserRouter>
+      <LanguageProvider>
+        <BrowserRouter basename={__BASE_PATH__}>
+          <ScrollToTop>
+            <AppRoutes />
+          </ScrollToTop>
+        </BrowserRouter>
+      </LanguageProvider>
     </I18nextProvider>
   );
 }

@@ -1,20 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-
-const serviceOptions = [
-  "Gabinetes Personalizados",
-  "Remodelaciones Residenciales",
-  "Remodelaciones Comerciales",
-  "Plomería",
-  "Pintura",
-  "Electricidad",
-  "Molduras y Acabados",
-  "Pisos",
-  "Azulejos",
-  "Sheetrock / Drywall",
-];
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+  const h = t.hero;
+  const serviceOptions = t.contactPage.heroServiceOptions;
+
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -28,18 +20,15 @@ export default function HeroSection() {
     const email = (data.get("email") || "").toString().trim();
     const serviceNeeded = (data.get("serviceNeeded") || "").toString().trim();
 
-    const lines = [
-      "Hola, quiero solicitar una cotizacion:",
-      "",
-      "Nombre: " + fullName,
-      "Telefono: " + phone,
-      "Correo: " + email,
-      "Servicio: " + serviceNeeded,
-    ];
+    const message = h.waMessage
+      .replace("{name}", fullName)
+      .replace("{phone}", phone)
+      .replace("{email}", email)
+      .replace("{service}", serviceNeeded);
 
     const waUrl =
       "https://api.whatsapp.com/send/?phone=14694188649&type=phone_number&app_absent=0&text=" +
-      encodeURIComponent(lines.join("\n"));
+      encodeURIComponent(message);
 
     window.open(waUrl, "_blank", "noopener,noreferrer");
     setFormStatus("sent");
@@ -48,7 +37,6 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full min-h-[100vh] flex items-center overflow-hidden">
-      {/* Background video */}
       <div className="absolute inset-0 overflow-hidden">
         <video
           autoPlay
@@ -67,22 +55,21 @@ export default function HeroSection() {
           <div className="flex-1 w-full">
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <span className="inline-flex items-center gap-2 bg-primary-500/15 border border-primary-500/40 text-primary-500 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full">
-                <i className="ri-map-pin-line"></i> Texas, USA
+                <i className="ri-map-pin-line"></i> {h.badge}
               </span>
             </div>
             <h1 className="text-5xl md:text-6xl font-extrabold text-foreground-950 leading-tight mb-6">
-              Especialistas en
-Gabinetes a medida&nbsp;y Remodelación&nbsp;
+              {h.title}
             </h1>
             <p className="text-foreground-700 text-lg leading-relaxed mb-8 max-w-xl">
-              Más de 20 años de experiencia. Gabinetes personalizados, remodelaciones residenciales y comerciales, plomería, electricidad, pintura, molduras y acabados en Texas.
+              {h.description}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
               <Link
                 to="/contact"
                 className="whitespace-nowrap bg-primary-500 hover:bg-primary-600 text-background-50 font-bold px-8 py-4 rounded-full text-base transition-all duration-200 cursor-pointer text-center"
               >
-                Solicita tu Cotización Hoy
+                {h.ctaQuote}
               </Link>
               <a
                 href="https://api.whatsapp.com/send/?phone=14694188649&text&type=phone_number&app_absent=0"
@@ -95,20 +82,20 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
             </div>
             <div className="flex flex-wrap gap-8">
               <div>
-                <p className="text-3xl font-extrabold text-primary-500">20+</p>
-                <p className="text-foreground-700 text-sm mt-0.5">Años de Experiencia</p>
+                <p className="text-3xl font-extrabold text-primary-500">{h.stats.years}</p>
+                <p className="text-foreground-700 text-sm mt-0.5">{h.stats.yearsLabel}</p>
               </div>
               <div>
-                <p className="text-3xl font-extrabold text-primary-500">500+</p>
-                <p className="text-foreground-700 text-sm mt-0.5">Proyectos Completados</p>
+                <p className="text-3xl font-extrabold text-primary-500">{h.stats.projects}</p>
+                <p className="text-foreground-700 text-sm mt-0.5">{h.stats.projectsLabel}</p>
               </div>
               <div>
-                <p className="text-3xl font-extrabold text-primary-500">100%</p>
-                <p className="text-foreground-700 text-sm mt-0.5">Satisfacción Garantizada</p>
+                <p className="text-3xl font-extrabold text-primary-500">{h.stats.satisfaction}</p>
+                <p className="text-foreground-700 text-sm mt-0.5">{h.stats.satisfactionLabel}</p>
               </div>
               <div>
-                <p className="text-3xl font-extrabold text-primary-500">Lic.</p>
-                <p className="text-foreground-700 text-sm mt-0.5">Licencias Maestras</p>
+                <p className="text-3xl font-extrabold text-primary-500">{h.stats.license}</p>
+                <p className="text-foreground-700 text-sm mt-0.5">{h.stats.licenseLabel}</p>
               </div>
             </div>
           </div>
@@ -118,10 +105,10 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
             <div className="bg-background-50/90 backdrop-blur-sm border border-primary-500/30 rounded-2xl p-8">
               <div className="mb-6 pb-5 border-b border-foreground-400/10">
                 <h2 className="text-foreground-950 text-2xl font-extrabold leading-snug">
-                  Solicita tu Cotización
+                  {h.form.title}
                 </h2>
                 <p className="text-foreground-700 text-sm mt-1">
-                  Sin compromiso — te llamamos rápido
+                  {h.form.subtitle}
                 </p>
               </div>
               {formStatus === "sent" ? (
@@ -129,8 +116,8 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                   <div className="w-14 h-14 flex items-center justify-center bg-primary-500/15 rounded-full mx-auto mb-4">
                     <i className="ri-check-line text-primary-500 text-2xl"></i>
                   </div>
-                  <p className="text-foreground-950 font-bold text-lg">¡Cotización enviada!</p>
-                  <p className="text-foreground-700 text-sm mt-2">Te contactaremos pronto.</p>
+                  <p className="text-foreground-950 font-bold text-lg">{h.form.successTitle}</p>
+                  <p className="text-foreground-700 text-sm mt-2">{h.form.successText}</p>
                 </div>
               ) : (
                 <form
@@ -140,10 +127,10 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                 >
                   <div>
                     <label className="block text-foreground-950 text-sm font-semibold mb-1.5">
-                      Nombre Completo
+                      {h.form.fullName}
                     </label>
                     <input
-                      placeholder="Ingresa tu nombre completo"
+                      placeholder={h.form.fullNamePlaceholder}
                       className="w-full bg-foreground-400/5 border border-foreground-400/15 text-foreground-950 placeholder-foreground-400 text-sm rounded-lg px-4 py-3 outline-none focus:border-primary-500 focus:bg-foreground-400/10 transition-all"
                       required
                       name="fullName"
@@ -151,10 +138,10 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                   </div>
                   <div>
                     <label className="block text-foreground-950 text-sm font-semibold mb-1.5">
-                      Teléfono
+                      {h.form.phone}
                     </label>
                     <input
-                      placeholder="Ingresa tu número de teléfono"
+                      placeholder={h.form.phonePlaceholder}
                       className="w-full bg-foreground-400/5 border border-foreground-400/15 text-foreground-950 placeholder-foreground-400 text-sm rounded-lg px-4 py-3 outline-none focus:border-primary-500 focus:bg-foreground-400/10 transition-all"
                       required
                       type="tel"
@@ -163,10 +150,10 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                   </div>
                   <div>
                     <label className="block text-foreground-950 text-sm font-semibold mb-1.5">
-                      Correo Electrónico
+                      {h.form.email}
                     </label>
                     <input
-                      placeholder="Ingresa tu correo electrónico"
+                      placeholder={h.form.emailPlaceholder}
                       className="w-full bg-foreground-400/5 border border-foreground-400/15 text-foreground-950 placeholder-foreground-400 text-sm rounded-lg px-4 py-3 outline-none focus:border-primary-500 focus:bg-foreground-400/10 transition-all"
                       required
                       type="email"
@@ -175,7 +162,7 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                   </div>
                   <div>
                     <label className="block text-foreground-950 text-sm font-semibold mb-1.5">
-                      Servicio Necesitado
+                      {h.form.service}
                     </label>
                     <select
                       name="serviceNeeded"
@@ -183,7 +170,7 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                       required
                       defaultValue=""
                     >
-                      <option value="" disabled>Selecciona un Servicio</option>
+                      <option value="" disabled>{h.form.servicePlaceholder}</option>
                       {serviceOptions.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
                       ))}
@@ -195,10 +182,10 @@ Gabinetes a medida&nbsp;y Remodelación&nbsp;
                     className="whitespace-nowrap w-full bg-primary-500 hover:bg-primary-600 disabled:opacity-60 text-background-50 font-bold py-4 rounded-lg text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer mt-1"
                   >
                     <i className="ri-whatsapp-line text-base"></i>
-                    {formStatus === "sending" ? "Enviando..." : "Solicitar Cotización"}
+                    {formStatus === "sending" ? h.form.sending : h.form.submit}
                   </button>
                   {formStatus === "error" && (
-                    <p className="text-red-400 text-xs text-center">Error al enviar. Intenta de nuevo.</p>
+                    <p className="text-red-400 text-xs text-center">{h.form.error}</p>
                   )}
                 </form>
               )}

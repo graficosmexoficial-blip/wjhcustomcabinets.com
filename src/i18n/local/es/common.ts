@@ -10,7 +10,7 @@ export const hero = {
   title: "Especialistas en Reparación de Camiones.",
   description: "Más de 15 años de experiencia. Diagnóstico por computadora, DPF, auditorías DOT, transmisiones automáticas y estándar, y mecánica general para camiones y coches en San Bernardino, California.",
   ctaQuote: "Solicita tu Cotización Hoy",
-  ctaPhone: "(512) 733-3148",
+  ctaPhone: "(469) 418-8649",
   stats: {
     years: "15+",
     yearsLabel: "Años de Experiencia",
@@ -55,7 +55,7 @@ export const ctaSection = {
   title: "Cotización para Reparación de Camiones",
   description: "Obtén asesoría personalizada de nuestros especialistas sin compromiso. Hablemos sobre auditorías DOT, DPF, diagnóstico o cualquier reparación que necesites.",
   ctaTalk: "Habla con Nuestro Equipo",
-  ctaPhone: "(512) 733-3148",
+  ctaPhone: "(469) 418-8649",
 };
 
 export const services = {
@@ -123,11 +123,11 @@ export const testimonials = {
 
 export const footer = {
   description: "Especialistas en reparación de camiones, diagnóstico por computadora, sistemas DPF y auditorías DOT en San Bernardino, California. Más de 15 años de experiencia.",
-  phone: "(512) 733-3148",
+  phone: "(469) 418-8649",
   email: "Olgapla1981@gmail.com",
   address: "1566 Colorado Ave, San Bernardino, CA 92411",
-  phone2: "(951) 334-5236",
-  phone2Label: "Secundario: (512) 733-4148",
+  phone2: "(469) 418-8649",
+  phone2Label: "Principal: (469) 418-8649",
   hours: {
     weekday: "Lunes – Viernes: 8:00 AM – 6:00 PM",
     weekend: "Sábado – Domingo: Disponible para Emergencias",
@@ -166,7 +166,7 @@ export const finalCta = {
   title: "Lo Devolvemos a la Carretera",
   description: "Desde auditorías DOT y diagnóstico por computadora hasta reparaciones de motor y DPF — estamos aquí para solucionarlo. Contáctanos hoy en San Bernardino, CA.",
   ctaQuote: "Solicita tu Cotización",
-  ctaPhone: "(512) 733-3148",
+  ctaPhone: "(469) 418-8649",
 };
 
 export const notFound = {

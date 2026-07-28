@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { lang, t, toggleLang } = useLanguage();
   const isActive = (path: string) => location.pathname === path;
 
   const navLinks = [
-    { label: "INICIO", href: "/" },
-    { label: "NOSOTROS", href: "/about" },
-    { label: "SERVICIOS", href: "/services" },
-    { label: "CONTACTO", href: "/contact" },
+    { label: t.nav.home, href: "/" },
+    { label: t.nav.about, href: "/about" },
+    { label: t.nav.services, href: "/services" },
+    { label: t.nav.contact, href: "/contact" },
   ];
 
   return (
@@ -43,6 +45,16 @@ export default function Navbar() {
             </nav>
 
             <div className="flex items-center gap-3">
+              {/* Language switcher */}
+              <button
+                onClick={toggleLang}
+                className="hidden md:flex items-center gap-1.5 whitespace-nowrap border border-foreground-400/20 hover:border-primary-500/60 text-foreground-700 hover:text-primary-500 text-sm font-bold px-3 py-2 rounded-full transition-all duration-200 cursor-pointer"
+                title={lang === "es" ? "Switch to English" : "Cambiar a Español"}
+              >
+                <i className="ri-global-line text-base"></i>
+                <span>{lang === "es" ? "ES" : "EN"}</span>
+              </button>
+
               <a
                 href="https://api.whatsapp.com/send/?phone=14694188649&text&type=phone_number&app_absent=0"
                 target="_blank"
@@ -91,14 +103,24 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+
+            {/* Language switcher mobile */}
+            <button
+              onClick={() => { toggleLang(); setMobileOpen(false); }}
+              className="flex items-center gap-2 whitespace-nowrap border border-foreground-400/20 hover:border-primary-500/60 text-foreground-700 hover:text-primary-500 font-bold px-5 py-3 rounded-full transition-all duration-200 cursor-pointer w-fit"
+            >
+              <i className="ri-global-line text-base"></i>
+              {lang === "es" ? "Switch to English" : "Cambiar a Español"}
+            </button>
+
             <a
-              href="https://api.whatsapp.com/send/?phone=15127333148&text&type=phone_number&app_absent=0"
+              href="https://api.whatsapp.com/send/?phone=14694188649&text&type=phone_number&app_absent=0"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 whitespace-nowrap bg-primary-500 hover:bg-primary-600 text-background-50 font-bold px-5 py-3 rounded-full transition-colors duration-200 cursor-pointer mt-2"
             >
               <i className="ri-phone-line text-lg"></i>
-              (512) 733-3148
+              (469) 418-8649
             </a>
           </nav>
         </div>
